@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Hilo &amp; Suela</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Hilo &amp; Suela</a>
+  <nav>
+    <% if (user) { %>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin">Productos</a>
+        <a href="/admin/new">Nuevo producto</a>
+      <% } else { %>
+        <a href="/products">Catálogo</a>
+        <a href="/cart">Carrito (<%= cartCount %>)</a>
+      <% } %>
+      <span class="who"><%= user.name %> (<%= user.role === 'admin' ? 'administrador' : 'cliente' %>)</span>
+      <form method="post" action="/logout"><button class="link">Salir</button></form>
+    <% } else { %>
+      <a href="/login">Entrar</a>
+      <a href="/register">Crear cuenta</a>
+    <% } %>
+  </nav>
+</header>
+<main>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.text %></div><% } %>

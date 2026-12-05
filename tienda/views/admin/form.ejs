@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<% const p = product || {}; %>
+<section class="narrow">
+  <h1><%= product ? 'Editar producto' : 'Nuevo producto' %></h1>
+  <form method="post" action="<%= product ? '/admin/' + p.id : '/admin' %>" class="stack">
+    <label>Nombre <input name="name" value="<%= p.name || '' %>" required></label>
+    <label>Categoría
+      <select name="category">
+        <option value="ropa" <%= p.category === 'ropa' ? 'selected' : '' %>>Ropa</option>
+        <option value="zapatos" <%= p.category === 'zapatos' ? 'selected' : '' %>>Zapatos</option>
+      </select>
+    </label>
+    <label>Talla <input name="size" value="<%= p.size || '' %>" placeholder="S, M, L, 38, 40..."></label>
+    <label>Precio (COP) <input type="number" name="price" min="0" step="100" value="<%= p.price || '' %>" required></label>
+    <label>Stock <input type="number" name="stock" min="0" value="<%= p.stock ?? 0 %>" required></label>
+    <label>Descripción <textarea name="description" rows="3"><%= p.description || '' %></textarea></label>
+    <label>URL de imagen (opcional) <input name="image_url" value="<%= p.image_url || '' %>"></label>
+    <div class="row">
+      <button class="btn">Guardar cambios</button>
+      <a href="/admin">Cancelar</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

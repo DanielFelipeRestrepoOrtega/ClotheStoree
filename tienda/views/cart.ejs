@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<h1>Tu carrito</h1>
+<% if (!items.length) { %>
+  <p class="empty">Tu carrito está vacío. <a href="/products">Ver el catálogo</a>.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Producto</th><th>Talla</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead>
+    <tbody>
+      <% items.forEach(i => { %>
+        <tr>
+          <td><%= i.name %></td><td><%= i.size %></td><td><%= i.quantity %></td>
+          <td><%= money(i.price) %></td><td><%= money(i.subtotal) %></td>
+          <td><form method="post" action="/cart/remove/<%= i.id %>"><button class="link">Quitar</button></form></td>
+        </tr>
+      <% }) %>
+    </tbody>
+    <tfoot><tr><td colspan="4">Total</td><td colspan="2"><strong><%= money(total) %></strong></td></tr></tfoot>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

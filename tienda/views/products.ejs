@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<h1>Catálogo</h1>
+<form class="filters" method="get" action="/products">
+  <input type="search" name="q" value="<%= q %>" placeholder="Buscar por nombre o descripción">
+  <select name="cat">
+    <option value="">Todo</option>
+    <option value="ropa" <%= cat === 'ropa' ? 'selected' : '' %>>Ropa</option>
+    <option value="zapatos" <%= cat === 'zapatos' ? 'selected' : '' %>>Zapatos</option>
+  </select>
+  <button class="btn">Buscar</button>
+</form>
+
+<% if (!products.length) { %>
+  <p class="empty">No encontramos productos con esa búsqueda. Prueba con otra palabra o quita el filtro.</p>
+<% } %>
+
+<div class="grid">
+  <% products.forEach(p => { %>
+    <article class="tag">
+      <div class="photo">
+        <% if (p.image_url) { %><img src="<%= p.image_url %>" alt="<%= p.name %>"><% } else { %><span><%= p.name.charAt(0) %></span><% } %>
+      </div>
+      <h2><%= p.name %></h2>
+      <p class="meta"><%= p.category === 'ropa' ? 'Ropa' : 'Zapatos' %><% if (p.size) { %> · Talla <%= p.size %><% } %></p>
+      <p class="desc"><%= p.description %></p>
+      <p class="price"><%= money(p.price) %></p>
+      <% if (p.stock > 0) { %>
+        <form method="post" action="/cart/add/<%= p.id %>"><button class="btn">Añadir al carrito</button></form>
+      <% } else { %>
+        <p class="muted">Agotado</p>
+      <% } %>
+    </article>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="narrow">
+  <h1>Crear cuenta</h1>
+  <form method="post" action="/register" class="stack">
+    <label>Nombre <input name="name" required autofocus></label>
+    <label>Correo <input type="email" name="email" required></label>
+    <label>Contraseña (mínimo 6 caracteres) <input type="password" name="password" minlength="6" required></label>
+    <button class="btn">Crear cuenta</button>
+  </form>
+  <p class="muted">¿Ya tienes cuenta? <a href="/login">Entra aquí</a>.</p>
+</section>
+<%- include('partials/footer') %>

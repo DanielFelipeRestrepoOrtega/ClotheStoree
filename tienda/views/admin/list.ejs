@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<h1>Administrar productos</h1>
+<form class="filters" method="get" action="/admin">
+  <input type="search" name="q" value="<%= q %>" placeholder="Buscar por nombre o categoría">
+  <button class="btn">Buscar</button>
+  <a class="btn alt" href="/admin/new">Nuevo producto</a>
+</form>
+
+<% if (!products.length) { %>
+  <p class="empty">No hay productos que coincidan. Crea uno con "Nuevo producto".</p>
+<% } else { %>
+<div class="scroll">
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Talla</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.id %></td><td><%= p.name %></td><td><%= p.category %></td><td><%= p.size %></td>
+        <td><%= money(p.price) %></td><td><%= p.stock %></td>
+        <td class="actions">
+          <a href="/admin/<%= p.id %>/edit">Editar</a>
+          <form method="post" action="/admin/<%= p.id %>/delete" onsubmit="return confirm('¿Eliminar este producto?')">
+            <button class="link danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>
