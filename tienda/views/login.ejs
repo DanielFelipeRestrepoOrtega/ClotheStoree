@@ -1,12 +1,12 @@
 <%- include('partials/header') %>
 <section class="narrow">
-  <h1>Entrar</h1>
+  <h1 style="text-align: center;">Login</h1>
   <form method="post" action="/login" class="stack">
     <label>Correo <input type="email" name="email" required autofocus></label>
     <label>Contraseña <input type="password" name="password" required></label>
     <button class="btn">Entrar</button>
   </form>
   <p class="muted">¿No tienes cuenta? <a href="/register">Créala aquí</a>.</p>
-  <p class="hint">Prueba: admin@tienda.com / admin123 · cliente@tienda.com / cliente123</p>
+  <!-- <p class="hint">Prueba: admin@tienda.com / admin123 · cliente@tienda.com / cliente123</p> -->
 </section>
 <%- include('partials/footer') %>
