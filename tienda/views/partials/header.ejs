@@ -18,7 +18,7 @@
         <a href="/products">Catálogo</a>
         <a href="/cart">Carrito (<%= cartCount %>)</a>
       <% } %>
-      <span class="who"><%= user.name %> (<%= user.role === 'admin' ? 'administrador' : 'cliente' %>)</span>
+      
       <form method="post" action="/logout"><button class="link">Salir</button></form>
     <% } else { %>
       <!-- <a href="/login">Entrar</a>

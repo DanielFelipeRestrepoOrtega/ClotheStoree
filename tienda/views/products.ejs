@@ -25,11 +25,13 @@
       <p class="desc"><%= p.description %></p>
       <p class="price"><%= money(p.price) %></p>
       <% if (p.stock > 0) { %>
-        <form method="post" action="/cart/add/<%= p.id %>"><button class="btn">Añadir al carrito</button></form>
-      <% } else { %>
-        <p class="muted">Agotado</p>
-      <% } %>
-    </article>
-  <% }) %>
+  <% if (!user) { %>
+    <a class="btn" href="/login">Inicia sesión para comprar</a>
+  <% } else if (user.role === 'user') { %>
+    <form method="post" action="/cart/add/<%= p.id %>"><button class="btn">Añadir al carrito</button></form>
+  <% } %>
+<% } else { %>
+  <p class="muted">Agotado</p>
+<% } %>
 </div>
 <%- include('partials/footer') %>

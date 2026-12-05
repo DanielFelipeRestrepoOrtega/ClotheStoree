@@ -5,7 +5,7 @@ const { requireLogin } = require('../middleware/auth');
 const router = express.Router();
 
 // Catálogo con búsqueda por nombre/descripción y filtro por categoría
-router.get('/products', requireLogin, async (req, res) => {
+router.get('/products', async (req, res) => {
   const q = (req.query.q || '').trim();
   const cat = req.query.cat || '';
   const params = [];

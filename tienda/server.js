@@ -38,8 +38,8 @@ app.use(async (req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-  if (!req.session.user) return res.redirect('/login');
-  res.redirect(req.session.user.role === 'admin' ? '/admin' : '/products');
+  if (req.session.user && req.session.user.role === 'admin') return res.redirect('/admin');
+  res.redirect('/products');
 });
 
 app.use(require('./src/routes/auth'));

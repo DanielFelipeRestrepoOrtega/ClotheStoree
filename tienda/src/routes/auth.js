@@ -41,7 +41,7 @@ router.post('/register', async (req, res) => {
 });
 
 router.post('/logout', (req, res) => {
-  req.session.destroy(() => res.redirect('/login'));
+  req.session.destroy(() => res.redirect('/'));
 });
 
 module.exports = router;
