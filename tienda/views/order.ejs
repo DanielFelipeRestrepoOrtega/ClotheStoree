@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+<section class="order-page">
+  <div class="order-success">
+    <span class="order-success-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+    <p class="eyebrow">Compra completada</p>
+    <h1>¡Gracias por tu pedido!</h1>
+    <p>El pago simulado fue aprobado. Guarda la referencia para consultar tu compra.</p>
+  </div>
+
+  <section class="order-panel" aria-labelledby="order-details-title">
+    <h2 id="order-details-title">Pedido <%= order.payment_reference %></h2>
+    <dl class="order-meta">
+      <div>
+        <dt>Referencia</dt>
+        <dd><%= order.payment_reference %></dd>
+      </div>
+      <div>
+        <dt>Fecha</dt>
+        <dd><%= new Date(order.created_at).toLocaleString('es-CO') %></dd>
+      </div>
+      <div>
+        <dt>Tarjeta</dt>
+        <dd>Terminada en <%= order.card_last4 %></dd>
+      </div>
+    </dl>
+
+    <div class="scroll">
+      <table class="order-items-table">
+        <thead>
+          <tr><th>Producto</th><th>Precio unitario</th><th>Cantidad</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>
+          <% items.forEach(item => { %>
+            <tr>
+              <td><%= item.product_name %></td>
+              <td><%= money(item.unit_price) %></td>
+              <td><%= item.quantity %></td>
+              <td><%= money(Number(item.unit_price) * item.quantity) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Total pagado</td><td><strong><%= money(order.total) %></strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <div class="order-actions">
+    <a class="btn" href="/orders">Mis pedidos</a>
+    <a class="btn alt" href="/products">Seguir comprando</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<section class="orders-page">
+  <p class="eyebrow">Tu cuenta</p>
+  <h1>Mis pedidos</h1>
+  <% if (!orders.length) { %>
+    <div class="empty orders-empty">
+      <p>Aún no tienes pedidos.</p>
+      <a class="btn" href="/products">Explorar el catálogo</a>
+    </div>
+  <% } else { %>
+    <div class="scroll">
+      <table class="orders-table">
+        <thead>
+          <tr><th>Referencia</th><th>Fecha</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(order => { %>
+            <tr>
+              <td><%= order.payment_reference %></td>
+              <td><%= new Date(order.created_at).toLocaleString('es-CO') %></td>
+              <td><%= money(order.total) %></td>
+              <td><a class="btn alt" href="/orders/<%= order.id %>">Ver pedido</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

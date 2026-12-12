@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+<% const shippingLabels = { PREPARING: 'Preparando', SHIPPED: 'Enviado', DELIVERED: 'Entregado', CANCELLED: 'Cancelado' }; %>
+<section class="admin-page">
+  <div class="admin-page-heading">
+    <div>
+      <p class="eyebrow">Administración</p>
+      <h1>Ventas e indicadores</h1>
+      <p class="muted">Las métricas de ventas consideran pedidos con pago aprobado.</p>
+    </div>
+  </div>
+
+  <div class="grid admin-sales-metrics">
+    <article class="tag">
+      <p class="meta">Total vendido</p>
+      <p class="price"><%= money(totalSold) %></p>
+    </article>
+    <article class="tag">
+      <p class="meta">Pedidos pagados</p>
+      <p class="price"><%= orderCount %></p>
+    </article>
+    <article class="tag">
+      <p class="meta">Ticket promedio</p>
+      <p class="price"><%= money(averageTicket) %></p>
+    </article>
+    <article class="tag">
+      <p class="meta">Total reembolsado</p>
+      <p class="price"><%= money(totalRefunded) %></p>
+    </article>
+    <article class="tag">
+      <p class="meta">Intentos rechazados</p>
+      <p class="price"><%= rejectedAttempts %></p>
+    </article>
+  </div>
+
+  <div class="admin-sales-sections">
+    <section class="admin-info-card">
+      <h2>Pedidos por estado de envío</h2>
+      <% if (!ordersByShippingStatus.length) { %>
+        <p class="empty">Aún no hay pedidos pagados.</p>
+      <% } else { %>
+        <table>
+          <thead><tr><th>Estado</th><th>Cantidad de pedidos</th></tr></thead>
+          <tbody>
+            <% ordersByShippingStatus.forEach(row => { %>
+              <tr>
+                <td><span class="admin-status <%= row.shipping_status.toLowerCase() %>"><%= shippingLabels[row.shipping_status] || row.shipping_status %></span></td>
+                <td><%= row.order_count %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+
+    <section class="admin-info-card">
+      <h2>Los 5 productos más vendidos</h2>
+      <% if (!topProducts.length) { %>
+        <p class="empty">Aún no hay productos vendidos en pedidos pagados.</p>
+      <% } else { %>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead>
+            <tbody>
+              <% topProducts.forEach(product => { %>
+                <tr>
+                  <td><%= product.product_name %></td>
+                  <td><%= product.quantity_sold %></td>
+                  <td><%= money(product.total_sales) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</section>
+<%- include('../partials/footer') %>

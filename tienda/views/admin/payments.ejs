@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<section class="admin-page">
+  <div class="admin-page-heading">
+    <div>
+      <p class="eyebrow">Administración</p>
+      <h1>Intentos de pago</h1>
+      <p class="muted">Historial de pagos simulados. Solo se muestran los últimos cuatro dígitos de cada tarjeta.</p>
+    </div>
+  </div>
+
+  <form class="filters admin-filter-form" method="get" action="/admin/payments">
+    <label for="payment-status-filter">Estado del pago</label>
+    <select id="payment-status-filter" name="status">
+      <option value="">Todos los estados</option>
+      <% paymentStatuses.forEach(status => { %>
+        <option value="<%= status %>" <%= selectedStatus === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <button class="btn" type="submit">Filtrar</button>
+    <% if (selectedStatus) { %><a class="btn alt" href="/admin/payments">Limpiar</a><% } %>
+  </form>
+
+  <% if (!attempts.length) { %>
+    <p class="empty">No hay intentos de pago para mostrar con este filtro.</p>
+  <% } else { %>
+    <div class="scroll">
+      <table class="admin-payments-table">
+        <thead>
+          <tr><th>Fecha</th><th>Cliente</th><th>Referencia</th><th>Monto</th><th>Estado</th><th>Tarjeta</th><th>Mensaje</th></tr>
+        </thead>
+        <tbody>
+          <% attempts.forEach(attempt => { %>
+            <tr>
+              <td><%= new Date(attempt.created_at).toLocaleString('es-CO') %></td>
+              <td><strong><%= attempt.customer_name %></strong><br><span class="muted"><%= attempt.customer_email || '' %></span></td>
+              <td>
+                <% if (attempt.order_id) { %>
+                  <a href="/admin/orders/<%= attempt.order_id %>"><%= attempt.reference %></a>
+                <% } else { %>
+                  <%= attempt.reference %>
+                <% } %>
+              </td>
+              <td><%= money(attempt.amount) %></td>
+              <td><span class="admin-status <%= attempt.status.toLowerCase() %>"><%= attempt.status %></span></td>
+              <td><%= attempt.card_last4.trim() ? `•••• ${attempt.card_last4.trim()}` : 'No disponible' %></td>
+              <td><%= attempt.message %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

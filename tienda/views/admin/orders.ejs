@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<section class="admin-page">
+  <div class="admin-page-heading">
+    <div>
+      <p class="eyebrow">Administración</p>
+      <h1>Pedidos</h1>
+      <p class="muted">Consulta las compras y el estado de cada envío.</p>
+    </div>
+  </div>
+
+  <form class="filters admin-filter-form" method="get" action="/admin/orders">
+    <label for="order-shipping-filter">Estado de envío</label>
+    <select id="order-shipping-filter" name="estado">
+      <option value="">Todos los estados</option>
+      <% shippingStatuses.forEach(status => { %>
+        <option value="<%= status %>" <%= selectedStatus === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <button class="btn" type="submit">Filtrar</button>
+    <% if (selectedStatus) { %><a class="btn alt" href="/admin/orders">Limpiar</a><% } %>
+  </form>
+
+  <% if (!orders.length) { %>
+    <p class="empty">No hay pedidos para mostrar con este filtro.</p>
+  <% } else { %>
+    <div class="scroll">
+      <table class="admin-orders-table">
+        <thead>
+          <tr><th>ID</th><th>Referencia</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Pago</th><th>Envío</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(order => { %>
+            <tr>
+              <td><%= order.id %></td>
+              <td><%= order.payment_reference %></td>
+              <td><strong><%= order.customer_name %></strong><br><span class="muted"><%= order.customer_email %></span></td>
+              <td><%= new Date(order.created_at).toLocaleString('es-CO') %></td>
+              <td><%= money(order.total) %></td>
+              <td>
+                <span class="admin-status <%= order.payment_status === 'PAID' ? 'paid' : 'refunded' %>">
+                  <%= order.payment_status === 'PAID' ? 'Pagado' : 'Reembolsado' %>
+                </span>
+              </td>
+              <td><span class="admin-status <%= order.shipping_status.toLowerCase() %>"><%= order.shipping_status %></span></td>
+              <td><a class="btn alt" href="/admin/orders/<%= order.id %>">Ver detalle</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

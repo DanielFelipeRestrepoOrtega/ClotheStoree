@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+<% const shippingLabels = { PREPARING: 'Preparando', SHIPPED: 'Enviado', DELIVERED: 'Entregado', CANCELLED: 'Cancelado' }; %>
+<section class="admin-page">
+  <div class="admin-page-heading">
+    <div>
+      <a class="admin-form-back" href="/admin/orders"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a pedidos</a>
+      <p class="eyebrow">Detalle del pedido</p>
+      <h1>Pedido #<%= order.id %></h1>
+    </div>
+    <span class="admin-status <%= order.payment_status === 'PAID' ? 'paid' : 'refunded' %>">
+      <%= order.payment_status === 'PAID' ? 'Pagado' : 'Reembolsado' %>
+    </span>
+  </div>
+
+  <section class="admin-order-info">
+    <div class="admin-info-card">
+      <h2>Cliente</h2>
+      <p><strong><%= order.customer_name %></strong></p>
+      <p><a href="mailto:<%= order.customer_email %>"><%= order.customer_email %></a></p>
+      <p class="muted">Creado: <%= new Date(order.created_at).toLocaleString('es-CO') %></p>
+    </div>
+    <div class="admin-info-card">
+      <h2>Pago y envío</h2>
+      <p>Referencia: <strong><%= order.payment_reference %></strong></p>
+      <p>Tarjeta terminada en <strong><%= order.card_last4 %></strong></p>
+      <p>Estado de envío: <span class="admin-status <%= order.shipping_status.toLowerCase() %>"><%= shippingLabels[order.shipping_status] || order.shipping_status %></span></p>
+      <% if (order.refunded_at) { %><p class="muted">Reembolsado: <%= new Date(order.refunded_at).toLocaleString('es-CO') %></p><% } %>
+    </div>
+  </section>
+
+  <section class="admin-info-card admin-order-items">
+    <h2>Productos del pedido</h2>
+    <% if (!items.length) { %>
+      <p class="empty">Este pedido no tiene productos registrados.</p>
+    <% } else { %>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Producto</th><th>ID</th><th>Precio unitario</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td><%= item.product_name %></td>
+                <td><%= item.product_id %></td>
+                <td><%= money(item.unit_price) %></td>
+                <td><%= item.quantity %></td>
+                <td><%= money(Number(item.unit_price) * item.quantity) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+          <tfoot><tr><td colspan="4">Total</td><td><strong><%= money(order.total) %></strong></td></tr></tfoot>
+        </table>
+      </div>
+    <% } %>
+  </section>
+
+  <section class="admin-info-card admin-order-controls">
+    <h2>Acciones</h2>
+    <div class="admin-action-buttons">
+      <% if (order.shipping_status === 'PREPARING') { %>
+        <form method="post" action="/admin/orders/<%= order.id %>/status">
+          <input type="hidden" name="shipping_status" value="SHIPPED">
+          <button class="btn" type="submit">Marcar como enviado</button>
+        </form>
+      <% } else if (order.shipping_status === 'SHIPPED') { %>
+        <form method="post" action="/admin/orders/<%= order.id %>/status">
+          <input type="hidden" name="shipping_status" value="DELIVERED">
+          <button class="btn" type="submit">Marcar como entregado</button>
+        </form>
+      <% } else { %>
+        <p class="muted">No hay más cambios de envío disponibles.</p>
+      <% } %>
+      <% if (order.payment_status === 'PAID' && order.shipping_status !== 'DELIVERED') { %>
+        <form method="post" action="/admin/orders/<%= order.id %>/refund" onsubmit="return confirm('¿Confirmas el reembolso simulado de este pedido?')">
+          <button class="btn link danger admin-refund-button" type="submit">Procesar reembolso</button>
+        </form>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="admin-info-card">
+    <h2>Historial del pedido</h2>
+    <% if (!events.length) { %>
+      <p class="empty">Todavía no hay eventos registrados.</p>
+    <% } else { %>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Fecha</th><th>Evento</th><th>Detalle</th><th>Responsable</th></tr></thead>
+          <tbody>
+            <% events.forEach(event => { %>
+              <tr>
+                <td><%= new Date(event.created_at).toLocaleString('es-CO') %></td>
+                <td><%= event.event %></td>
+                <td><%= event.detail %></td>
+                <td><%= event.actor %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</section>
+<%- include('../partials/footer') %>

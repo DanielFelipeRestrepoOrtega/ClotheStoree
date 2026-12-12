@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<section class="checkout-page">
+  <p class="eyebrow">Último paso</p>
+  <h1>Finalizar compra</h1>
+  <p class="checkout-intro">Revisa tu pedido e ingresa los datos de la tarjeta de prueba.</p>
+
+  <div class="checkout-layout">
+    <section class="checkout-panel" aria-labelledby="checkout-summary-title">
+      <h2 id="checkout-summary-title">Resumen del carrito</h2>
+      <div class="scroll">
+        <table class="checkout-table">
+          <thead>
+            <tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td><%= item.name %></td>
+                <td><%= item.quantity %></td>
+                <td><%= money(Number(item.price) * item.quantity) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Total</td><td><strong><%= money(total) %></strong></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="checkout-panel payment-panel" aria-labelledby="payment-title">
+      <h2 id="payment-title">Pago con tarjeta</h2>
+      <div class="payment-note">
+        <strong>Pago simulado</strong>
+        <p>No se realizará ningún cobro real. Usa una de estas tarjetas de prueba:</p>
+        <ul class="payment-test-cards">
+          <li><code>4242</code> = aprobada</li>
+          <li><code>0002</code> = fondos insuficientes</li>
+          <li><code>0069</code> = tarjeta inválida</li>
+        </ul>
+      </div>
+
+      <form method="post" action="/checkout" class="stack payment-form" autocomplete="off">
+        <label>Nombre del titular
+          <input type="text" name="holder" autocomplete="off" required>
+        </label>
+        <label>Número de tarjeta
+          <input type="text" name="cardNumber" inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" required>
+        </label>
+        <div class="payment-fields-row">
+          <label>Vencimiento (MM/AA)
+            <input type="text" name="expiry" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" required>
+          </label>
+          <label>CVV
+            <input type="password" name="cvv" inputmode="numeric" pattern="[0-9]{3}" minlength="3" maxlength="3" required>
+          </label>
+        </div>
+        <button class="btn" type="submit">Pagar <%= money(total) %></button>
+      </form>
+    </section>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -16,10 +16,15 @@
     <% if (currentPath !== '/products') { %><a href="/products">Catálogo</a><% } %>
     <% if (user) { %>
       <% if (user.role === 'admin') { %>
-        <a href="/admin">Productos</a>
-        <a href="/admin/new">Nuevo producto</a>
+        <% if (currentPath !== '/admin') { %><a href="/admin">Productos</a><% } %>
+        <% if (currentPath !== '/admin' && currentPath !== '/admin/new') { %><a href="/admin/new">Nuevo producto</a><% } %>
+        <% if (!currentPath.startsWith('/admin/orders')) { %><a href="/admin/orders">Pedidos</a><% } %>
+        <% if (currentPath !== '/admin/payments') { %><a href="/admin/payments">Pagos</a><% } %>
+        <% if (currentPath !== '/admin/carts') { %><a href="/admin/carts">Carritos</a><% } %>
+        <% if (currentPath !== '/admin/sales') { %><a href="/admin/sales">Ventas</a><% } %>
       <% } else { %>
         <a href="/cart">Carrito (<%= cartCount %>)</a>
+        <a href="/orders">Mis pedidos</a>
       <% } %>
       
       <form method="post" action="/logout"><button class="btn alt">Cerrar sesión</button></form>

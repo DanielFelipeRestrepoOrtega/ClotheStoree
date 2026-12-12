@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<section class="admin-page">
+  <div class="admin-page-heading">
+    <div>
+      <p class="eyebrow">Administración</p>
+      <h1>Carritos de clientes</h1>
+      <p class="muted">Resumen calculado con los precios actuales del catálogo.</p>
+    </div>
+  </div>
+
+  <% if (!carts.length) { %>
+    <p class="empty">No hay clientes con productos en su carrito.</p>
+  <% } else { %>
+    <div class="scroll">
+      <table class="admin-carts-table">
+        <thead><tr><th>Cliente</th><th>Correo</th><th>Cantidad de productos</th><th>Total actual</th></tr></thead>
+        <tbody>
+          <% carts.forEach(cart => { %>
+            <tr>
+              <td><%= cart.customer_name %></td>
+              <td><a href="mailto:<%= cart.customer_email %>"><%= cart.customer_email %></a></td>
+              <td><%= cart.product_count %></td>
+              <td><strong><%= money(cart.total) %></strong></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

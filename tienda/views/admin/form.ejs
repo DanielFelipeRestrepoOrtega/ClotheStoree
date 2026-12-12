@@ -1,23 +1,44 @@
 <%- include('../partials/header') %>
 <% const p = product || {}; %>
-<section class="narrow">
-  <h1><%= product ? 'Editar producto' : 'Nuevo producto' %></h1>
-  <form method="post" action="<%= product ? '/admin/' + p.id : '/admin' %>" class="stack">
-    <label>Nombre <input name="name" value="<%= p.name || '' %>" required></label>
-    <label>Categoría
-      <select name="category">
-        <option value="ropa" <%= p.category === 'ropa' ? 'selected' : '' %>>Ropa</option>
-        <option value="zapatos" <%= p.category === 'zapatos' ? 'selected' : '' %>>Zapatos</option>
-      </select>
-    </label>
-    <label>Talla <input name="size" value="<%= p.size || '' %>" placeholder="S, M, L, 38, 40..."></label>
-    <label>Precio (COP) <input type="number" name="price" min="0" step="100" value="<%= p.price || '' %>" required></label>
-    <label>Stock <input type="number" name="stock" min="0" value="<%= p.stock ?? 0 %>" required></label>
-    <label>Descripción <textarea name="description" rows="3"><%= p.description || '' %></textarea></label>
-    <label>URL de imagen (opcional) <input name="image_url" value="<%= p.image_url || '' %>"></label>
-    <div class="row">
-      <button class="btn">Guardar cambios</button>
-      <a href="/admin">Cancelar</a>
+<section class="admin-form-page">
+  <a class="admin-form-back" href="/admin"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a productos</a>
+  <div class="admin-form-heading">
+    <p class="eyebrow">Administración de la tienda</p>
+    <h1><%= product ? 'Editar producto' : 'Nuevo producto' %></h1>
+    <p>Completa la información para que tus clientes encuentren este producto en el catálogo.</p>
+  </div>
+  <form method="post" action="<%= product ? '/admin/' + p.id : '/admin' %>" class="admin-product-form">
+    <div class="admin-form-grid">
+      <label class="admin-field-wide">Nombre
+        <input name="name" value="<%= p.name || '' %>" placeholder="Ej. Camiseta clásica" required>
+      </label>
+      <label>Categoría
+        <select name="category">
+          <option value="ropa" <%= p.category === 'ropa' ? 'selected' : '' %>>Ropa</option>
+          <option value="zapatos" <%= p.category === 'zapatos' ? 'selected' : '' %>>Zapatos</option>
+        </select>
+      </label>
+      <label>Talla
+        <input name="size" value="<%= p.size || '' %>" placeholder="S, M, L, 38, 40...">
+      </label>
+      <label>Precio (COP)
+        <input type="number" name="price" min="0" step="100" value="<%= p.price || '' %>" placeholder="0" required>
+      </label>
+      <label>Stock disponible
+        <input type="number" name="stock" min="0" value="<%= p.stock ?? 0 %>" placeholder="0" required>
+      </label>
+      <label class="admin-field-wide">Descripción
+        <textarea name="description" rows="4" placeholder="Describe el producto, sus materiales o características"><%= p.description || '' %></textarea>
+      </label>
+      <label class="admin-field-wide">
+        <span>URL de imagen <span class="admin-field-optional">(opcional)</span></span>
+        <input name="image_url" value="<%= p.image_url || '' %>" placeholder="https://ejemplo.com/imagen.jpg">
+        <small class="admin-field-help">Pega un enlace directo a la imagen del producto.</small>
+      </label>
+    </div>
+    <div class="admin-form-actions">
+      <a class="admin-form-cancel" href="/admin">Cancelar</a>
+      <button class="btn"><i class="fa-solid fa-check" aria-hidden="true"></i> <%= product ? 'Guardar cambios' : 'Crear producto' %></button>
     </div>
   </form>
 </section>

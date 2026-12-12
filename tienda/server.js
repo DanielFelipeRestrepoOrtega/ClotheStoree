@@ -44,6 +44,8 @@ app.get('/', (req, res) => {
 
 app.use(require('./src/routes/auth'));
 app.use(require('./src/routes/shop'));
+app.use(require('./src/routes/orders'));
+app.use('/admin', require('./src/routes/adminOrders'));
 app.use('/admin', require('./src/routes/admin'));
 
 app.use((req, res) => {
