@@ -4,26 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> · ClotheStore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top" style="justify-content: center;">
+<header class="top">
   <a class="brand" href="/">ClotheStore</a>
   
   <nav>
+    <% if (currentPath !== '/') { %><a href="/">Inicio</a><% } %>
+    <% if (currentPath !== '/products') { %><a href="/products">Catálogo</a><% } %>
     <% if (user) { %>
       <% if (user.role === 'admin') { %>
         <a href="/admin">Productos</a>
         <a href="/admin/new">Nuevo producto</a>
       <% } else { %>
-        <a href="/products">Catálogo</a>
         <a href="/cart">Carrito (<%= cartCount %>)</a>
       <% } %>
       
-      <form method="post" action="/logout"><button class="link">Salir</button></form>
+      <form method="post" action="/logout"><button class="btn alt">Cerrar sesión</button></form>
     <% } else { %>
-      <!-- <a href="/login">Entrar</a>
-      <a href="/register">Crear cuenta</a> -->
+      <% if (currentPath !== '/login') { %><a class="btn alt" href="/login">Iniciar sesión</a><% } %>
     <% } %>
   </nav>
 </header>

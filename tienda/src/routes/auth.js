@@ -15,7 +15,7 @@ router.post('/login', async (req, res) => {
     return res.redirect('/login');
   }
   req.session.user = { id: u.id, name: u.name, email: u.email, role: u.role };
-  res.redirect('/');
+  res.redirect(u.role === 'admin' ? '/admin' : '/products');
 });
 
 router.get('/register', (req, res) => res.render('register', { title: 'Crear cuenta' }));

@@ -1,12 +1,21 @@
 <%- include('partials/header') %>
-<section class="narrow">
-  <h1 style="text-align: center;">Login</h1>
-  <form method="post" action="/login" class="stack">
-    <label>Correo <input type="email" name="email" required autofocus></label>
-    <label>Contraseña <input type="password" name="password" required></label>
-    <button class="btn">Entrar</button>
-  </form>
-  <p class="muted">¿No tienes cuenta? <a href="/register">Créala aquí</a>.</p>
-  <!-- <p class="hint">Prueba: admin@tienda.com / admin123 · cliente@tienda.com / cliente123</p> -->
+<section class="login-layout">
+  <div class="login-welcome">
+    <span class="login-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+    <p class="eyebrow">ClotheStore</p>
+    <h1>Tu estilo te espera</h1>
+    <p>Inicia sesión para continuar explorando ropa y zapatos para cada ocasión.</p>
+    <a class="login-catalog-link" href="/products">Explorar el catálogo <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="login-card">
+    <h2>Iniciar sesión</h2>
+    <p class="login-description">Ingresa tus datos para acceder a tu cuenta.</p>
+    <form method="post" action="/login" class="stack login-form">
+      <label>Correo electrónico <input type="email" name="email" autocomplete="username" required autofocus></label>
+      <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn">Entrar a mi cuenta</button>
+    </form>
+    <p class="login-register">¿No tienes cuenta? <a href="/register">Créala aquí</a>.</p>
+  </div>
 </section>
 <%- include('partials/footer') %>

@@ -1,0 +1,114 @@
+<%- include('partials/header') %>
+<section class="home-intro">
+  <p class="eyebrow">ClotheStore · moda para cada día</p>
+  <h1>¡Bienvenido a ClotheStore!</h1>
+  <p>Encuentra ropa y zapatos para expresar tu estilo y sentirte bien en cada ocasión.</p>
+  <a class="btn" href="/products">Explorar catálogo</a>
+</section>
+
+<section class="carousel" aria-label="Novedades de ClotheStore">
+  <div class="carousel-slides">
+    <article class="carousel-slide active" aria-hidden="false">
+      <img class="carousel-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Personas eligiendo ropa en una tienda" fetchpriority="high">
+      <div class="carousel-copy">
+        <p class="eyebrow">Nueva temporada</p>
+        <h2>Un estilo que va contigo</h2>
+        <p>Descubre prendas y zapatos para acompañarte todos los días.</p>
+        <a class="btn alt" href="/products">Ver catálogo</a>
+      </div>
+    </article>
+    <article class="carousel-slide" aria-hidden="true" hidden>
+      <img class="carousel-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Modelos mostrando prendas de moda" loading="lazy">
+      <div class="carousel-copy">
+        <p class="eyebrow">Encuentra tu favorito</p>
+        <h2>Detalles que hacen la diferencia</h2>
+        <p>Explora opciones para renovar tu guardarropa a tu manera.</p>
+        <a class="btn alt" href="/products">Descubrir productos</a>
+      </div>
+    </article>
+    <article class="carousel-slide" aria-hidden="true" hidden>
+      <img class="carousel-image" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Zapatos de mujer exhibidos en una tienda" loading="lazy">
+      <div class="carousel-copy">
+        <p class="eyebrow">Promociones</p>
+        <h2>Tu próximo look te espera</h2>
+        <p>Visita nuestro catálogo y encuentra algo especial para ti.</p>
+        <a class="btn alt" href="/products">Comprar ahora</a>
+      </div>
+    </article>
+  </div>
+  <button class="carousel-control previous" type="button" aria-label="Diapositiva anterior">‹</button>
+  <button class="carousel-control next" type="button" aria-label="Siguiente diapositiva">›</button>
+  <div class="carousel-dots" aria-label="Seleccionar diapositiva">
+    <button class="active" type="button" aria-label="Diapositiva 1" aria-current="true"></button>
+    <button type="button" aria-label="Diapositiva 2" aria-current="false"></button>
+    <button type="button" aria-label="Diapositiva 3" aria-current="false"></button>
+  </div>
+</section>
+
+<section class="promotions">
+  <p class="eyebrow">Para ti</p>
+  <h2>Promociones y novedades</h2>
+  <div class="promotion-grid">
+    <article class="promotion-card">
+      <span class="promotion-icon" aria-hidden="true"><i class="fa-solid fa-shirt"></i></span>
+      <h3>Renueva tu estilo</h3>
+      <p>Encuentra prendas para combinar y crear looks a tu medida.</p>
+      <a href="/products">Explorar ropa</a>
+    </article>
+    <article class="promotion-card">
+      <span class="promotion-icon" aria-hidden="true"><i class="fa-solid fa-shoe-prints"></i></span>
+      <h3>Pasos con personalidad</h3>
+      <p>Descubre zapatos cómodos y versátiles para cada ocasión.</p>
+      <a href="/products">Explorar zapatos</a>
+    </article>
+    <article class="promotion-card">
+      <span class="promotion-icon" aria-hidden="true"><i class="fa-solid fa-tag"></i></span>
+      <h3>Ofertas para descubrir</h3>
+      <p>Visita el catálogo para conocer los productos disponibles.</p>
+      <a href="/products">Ver catálogo</a>
+    </article>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const carousel = document.querySelector('.carousel');
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.carousel-dots button'));
+    let activeIndex = 0;
+    let timer;
+
+    const showSlide = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== activeIndex;
+        slide.classList.toggle('active', i === activeIndex);
+        slide.setAttribute('aria-hidden', String(i !== activeIndex));
+        dots[i].classList.toggle('active', i === activeIndex);
+        dots[i].setAttribute('aria-current', String(i === activeIndex));
+      });
+    };
+    const startTimer = () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+    };
+
+    carousel.querySelector('.previous').addEventListener('click', () => {
+      showSlide(activeIndex - 1);
+      startTimer();
+    });
+    carousel.querySelector('.next').addEventListener('click', () => {
+      showSlide(activeIndex + 1);
+      startTimer();
+    });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => {
+      showSlide(i);
+      startTimer();
+    }));
+    carousel.addEventListener('mouseenter', () => window.clearInterval(timer));
+    carousel.addEventListener('mouseleave', startTimer);
+    showSlide(0);
+    startTimer();
+  })();
+</script>
+<%- include('partials/footer') %>

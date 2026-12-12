@@ -23,6 +23,7 @@ app.use(
 // Variables disponibles en todas las vistas
 app.use(async (req, res, next) => {
   res.locals.user = req.session.user || null;
+  res.locals.currentPath = req.path;
   res.locals.flash = req.session.flash || null;
   delete req.session.flash;
   res.locals.money = (n) => '$ ' + Number(n).toLocaleString('es-CO');
@@ -38,8 +39,7 @@ app.use(async (req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-  if (req.session.user && req.session.user.role === 'admin') return res.redirect('/admin');
-  res.redirect('/products');
+  res.render('home', { title: 'Inicio' });
 });
 
 app.use(require('./src/routes/auth'));
